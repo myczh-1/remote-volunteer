@@ -1,0 +1,4 @@
+.DS_Store
+.playwright-mcp/
+.project-brain/
+*.png

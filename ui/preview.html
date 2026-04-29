@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cross-language Help UI Mockup & Spec</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f7f9fc;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #dce3ef;
+      --primary: #1769ff;
+      --primary-dark: #0f4fd1;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --warning-bg: #fff7df;
+      --danger: #ef4444;
+      --danger-bg: #fff1f2;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+      --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --phone-w: 280px;
+      --phone-h: 600px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top left, #eaf2ff, var(--bg) 42%, #f8fafc 100%);
+      color: var(--text);
+    }
+
+    .page {
+      width: min(1600px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 42px 0 80px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      margin-bottom: 34px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #eaf2ff;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 38px 0 18px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 6px rgba(23, 105, 255, .12);
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .screen-card {
+      width: var(--phone-w);
+    }
+
+    .screen-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px 8px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .step {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .phone {
+      position: relative;
+      width: var(--phone-w);
+      height: var(--phone-h);
+      border-radius: 34px;
+      background: var(--surface);
+      border: 1px solid #cfd8e5;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .phone.dark {
+      background: #070b12;
+      color: #fff;
+      border-color: #1f2937;
+      box-shadow: 0 22px 55px rgba(0,0,0,.25);
+    }
+
+    .status {
+      height: 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 18px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .icons { letter-spacing: -2px; font-size: 12px; }
+
+    .content {
+      height: calc(100% - 34px);
+      padding: 20px 20px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .back {
+      font-size: 24px;
+      line-height: 1;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+    .dark .back { color: #fff; }
+
+    h2 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+      text-align: center;
+    }
+
+    .sub {
+      margin: 10px 0 0;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #5ea1ff);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .brand strong { display: block; font-size: 14px; }
+    .brand span { display: block; font-size: 11px; color: var(--muted); }
+
+    .illustration {
+      margin: 8px auto 20px;
+      width: 205px;
+      height: 92px;
+      border-bottom: 2px solid #b7d4ff;
+      position: relative;
+      opacity: .95;
+    }
+    .tower { position:absolute; left:85px; bottom:0; width:16px; height:80px; background:#dbeafe; border:2px solid #83b8ff; clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); }
+    .cloud { position:absolute; bottom:0; width:70px; height:38px; border-radius: 30px 30px 0 0; background:#e8f2ff; }
+    .cloud.one { left: 0; }
+    .cloud.two { right: 0; height: 48px; }
+    .plane { position:absolute; right:36px; top:22px; color:#6aa6ff; font-size:28px; transform: rotate(-10deg); }
+
+    .select {
+      height: 45px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 14px;
+      margin-top: auto;
+      background: #fff;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 18px;
+      height: 58px;
+      padding: 0 18px;
+      font-weight: 900;
+      font-size: 17px;
+      cursor: default;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(23, 105, 255, .25);
+    }
+    .btn span { display:block; font-size: 13px; margin-top: 2px; }
+    .btn.outline { background: #fff; border:1.5px solid var(--danger); color: var(--danger); box-shadow: none; }
+    .btn.small { height: 36px; border-radius: 11px; font-size: 12px; padding: 0 14px; }
+    .btn.danger { background: var(--danger); box-shadow: 0 10px 22px rgba(239, 68, 68, .25); }
+
+    .safe {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .category {
+      min-height: 96px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      background: linear-gradient(180deg, #fff, #f9fbff);
+    }
+    .category.selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(23,105,255,.12); }
+    .category .emoji { font-size: 27px; margin-bottom: 5px; }
+    .category strong { display:block; font-size: 13px; margin-bottom: 4px; }
+    .category p { margin: 0; font-size: 10px; color: var(--muted); line-height: 1.28; }
+
+    .summary-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      background: #fff;
+    }
+    .summary-card .emoji { font-size: 36px; }
+    .summary-card strong { font-size: 15px; }
+    .summary-card p { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    .warning {
+      border: 1.5px solid var(--warning);
+      background: var(--warning-bg);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .warning strong { display:block; margin-bottom: 6px; color:#92400e; }
+
+    .checks { margin-top: 14px; display: grid; gap: 12px; }
+    .check { display: flex; gap: 9px; font-size: 12px; line-height: 1.35; }
+    .box { flex:0 0 auto; width:16px; height:16px; border:1.5px solid #94a3b8; border-radius:4px; display:grid; place-items:center; font-size: 12px; color: var(--primary); }
+
+    .loader {
+      width: 88px;
+      height: 88px;
+      margin: 70px auto 36px;
+      border-radius: 50%;
+      border: 8px solid #dbeafe;
+      border-top-color: var(--primary);
+      border-right-color: #6ea8ff;
+    }
+
+    .center { text-align: center; }
+    .spacer { flex: 1; }
+
+    .pill {
+      display: inline-flex;
+      align-items:center;
+      gap: 6px;
+      padding: 7px 13px;
+      background: rgba(255,255,255,.12);
+      color: inherit;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin: 4px auto 22px;
+    }
+    .pill.light { background: #eef5ff; color: #1f2937; }
+
+    .connected {
+      color: #dcfce7;
+      font-weight: 800;
+      text-align:center;
+      font-size: 20px;
+    }
+    .connected::before { content:""; display:inline-block; width:10px; height:10px; background:#22c55e; border-radius:50%; margin-right:8px; }
+
+    .avatar-wrap {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 18px;
+      margin: 52px 0 26px;
+    }
+    .wave { color: rgba(255,255,255,.72); font-size: 42px; letter-spacing: -6px; }
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(135deg, #e0f2fe, #bfdbfe);
+      border: 5px solid var(--primary);
+      font-size: 46px;
+    }
+    .avatar.green { border-color: #22c55e; }
+
+    .caption {
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      color: rgba(255,255,255,.92);
+      font-size: 13px;
+      line-height: 1.5;
+      background: rgba(255,255,255,.05);
+      margin-top: 6px;
+    }
+
+    .call-actions { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:auto; }
+    .circle-btn { width:52px; height:52px; border-radius:50%; background:#fff; color:#111827; display:grid; place-items:center; font-size: 22px; }
+    .circle-btn.end { width:66px; background: var(--danger); color:#fff; }
+    .action-labels { display:flex; justify-content:center; gap:31px; color:#fff; font-size:11px; margin-top:7px; }
+
+    .feedback-btn {
+      height: 105px;
+      border-radius: 16px;
+      border: 1.5px solid var(--success);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      gap: 8px;
+      font-weight: 800;
+      margin-top: 30px;
+      color:#14532d;
+      background:#fff;
+    }
+    .feedback-btn.no { margin-top: 14px; border-color: var(--danger); color:#7f1d1d; }
+    .feedback-btn .big { font-size: 34px; }
+    .report { height:42px; border:1px solid var(--line); border-radius:12px; margin-top: 20px; display:flex; align-items:center; justify-content:space-between; padding:0 13px; font-size:13px; color:#374151; }
+
+    .desktop {
+      width: 560px;
+      height: 360px;
+      border-radius: 24px;
+      background:#fff;
+      border:1px solid #cfd8e5;
+      box-shadow: var(--shadow-soft);
+      overflow:hidden;
+      display:flex;
+    }
+    .side {
+      width:132px;
+      background: #0b1220;
+      color:#e5e7eb;
+      padding: 18px 12px;
+      display:flex;
+      flex-direction:column;
+    }
+    .online { color:#dcfce7; font-size:13px; font-weight:700; margin-bottom:22px; }
+    .nav-item { padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:6px; }
+    .nav-item.active { background:#1f2a44; }
+    .main-list { flex:1; padding:18px; }
+    .main-list h3 { margin:0 0 14px; font-size:16px; }
+    .ticket { display:flex; align-items:center; gap:12px; padding:10px; border:1px solid var(--line); border-radius:12px; margin-bottom:9px; }
+    .ticket .emoji { font-size:24px; }
+    .ticket strong { font-size:13px; display:block; }
+    .ticket span { color:var(--muted); font-size:11px; }
+    .ticket time { margin-left:auto; color:var(--muted); font-size:11px; }
+
+    .wide-call {
+      width: 560px;
+      height: 360px;
+      border-radius:24px;
+      background:#070b12;
+      color:#fff;
+      box-shadow: 0 22px 55px rgba(0,0,0,.25);
+      padding:18px 28px 24px;
+      position:relative;
+    }
+    .wide-top { display:flex; justify-content:space-between; align-items:center; }
+    .wide-call .avatar-wrap { margin:38px 0 18px; }
+    .wide-call .avatar { width:78px; height:78px; font-size:38px; }
+    .wide-call .caption { width:300px; margin:0 auto; }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .spec-card {
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .spec-card h3 { margin:0 0 14px; font-size:18px; }
+    .spec-card ul { margin:0; padding-left:18px; color:#374151; line-height:1.8; font-size:14px; }
+
+    .colors { display:grid; gap:10px; }
+    .color { display:flex; align-items:center; gap:10px; font-size:13px; }
+    .swatch { width:28px; height:28px; border-radius:8px; border:1px solid rgba(0,0,0,.08); }
+    .type-scale { display:grid; gap:9px; }
+    .type-row { display:flex; justify-content:space-between; border-bottom:1px solid #eef2f7; padding-bottom:7px; font-size:13px; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 420px); padding-top: 24px; }
+      .hero { display:block; }
+      .hero h1 { font-size: 28px; }
+      .flow { justify-content:center; }
+      .spec-grid { grid-template-columns: 1fr; }
+      .desktop, .wide-call { width: 100%; height: auto; min-height: 360px; }
+      .desktop { flex-direction:column; }
+      .side { width:100%; flex-direction:row; gap:8px; align-items:center; overflow:auto; }
+      .online { margin:0 10px 0 0; white-space:nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <h1>跨语言实时求助工具 UI Mockup</h1>
+        <p>定位：扫码进入、快速求助、远程语音指导、解决一个具体问题。整体风格偏官方、工具化、客服系统。</p>
+      </div>
+      <div class="badge">1.0 MVP / Mobile First</div>
+    </header>
+
+    <div class="section-title"><span class="dot"></span>用户端流程（游客）</div>
+    <section class="flow">
+      <article class="screen-card">
+        <div class="screen-title"><span class="step">1</span> 首页（扫码进入）</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="icons">●●● WiFi ▰</span></div>
+          <div class="content">
+            <div class="brand"><div class="logo">H</div><div><strong>City Help Service</strong><span>Provided by local volunteers</span></div></div>
+            <div class="illustration"><div class="cloud one"></div><div class="cloud two"></div><div class="tower"></div><div class="plane">✈</div></div>
+            <h2>Need help<br>in your language?</h2>
+            <p class="sub">Real-time assistance<br>from local volunteers.</p>
+            <div class="select"><span>🌐 English (Auto)</span><span>⌄</span></div>
+            <button class="btn" style="margin-top:12px;">GET HELP<span>请求帮助</span></button>
+            <div class="safe">🛡 Safe · Private · Non-transactional</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen-card">
+        <div class="screen-title"><span class="step">2</span> 问题类型选择</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="icons">●●● WiFi ▰</span></div>
+          <div class="content">
+            <div class="back">‹</div>
+            <h2>What do you need<br>help with?</h2>
+            <p class="sub">Please select one option</p>
+            <div class="grid">
+              <div class="category"><div class="emoji">🍔</div><strong>Food delivery</strong><p>Need help with ordering food</p></div>
+              <div class="category selected"><div class="emoji">🚕</div><strong>Taxi</strong><p>Need help with taxi or ride</p></div>
+              <div class="category"><div class="emoji">📍</div><strong>Directions</strong><p>Need help with maps or routes</p></div>
+              <div class="category"><div class="emoji">🛍️</div><strong>Shopping help</strong><p>Need help with shopping</p></div>
+              <div class="category"><div class="emoji">💳</div><strong>Payment help</strong><p>Need help understanding payment</p></div>
+              <div class="category"><div class="emoji">•••</div><strong>Other</strong><p>Other language assistance</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen-card">
+        <div class="screen-title"><span class="step">3</span> 求助确认页</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="icons">●●● WiFi ▰</span></div>
+          <div class="content">
+            <div class="back">‹</div>
+            <h2>Confirm before<br>we connect you</h2>
+            <div class="summary-card"><div class="emoji">🚕</div><div><strong>Taxi</strong><p>Need help with taxi or ride</p></div></div>
+            <div class="warning"><strong>⚠️ IMPORTANT</strong>Do NOT share verification codes or make any money transfers. This service is for language assistance only.</div>
+            <div class="checks">
+              <div class="check"><span class="box">✓</span><span>I understand I will not provide verification codes or make payments.</span></div>
+              <div class="check"><span class="box">✓</span><span>I understand this service is for language assistance only.</span></div>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn">CONTINUE</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen-card">
+        <div class="screen-title"><span class="step">4</span> 连接中 / 排队页</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="icons">●●● WiFi ▰</span></div>
+          <div class="content center">
+            <div class="spacer"></div>
+            <h2>Connecting you to<br>a volunteer...</h2>
+            <p class="sub">Please wait a moment</p>
+            <div class="loader"></div>
+            <p class="sub">Estimated wait time<br><strong style="color:#111827;">~ 30 seconds</strong></p>
+            <div class="spacer"></div>
+            <button class="btn outline">CANCEL</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen-card">
+        <div class="screen-title"><span class="step">5</span> 会话页（通话中）</div>
+        <div class="phone dark">
+          <div class="status"><span>9:41</span><span class="icons">●●● WiFi ▰</span></div>
+          <div class="content">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><div class="back">‹</div><div>🛡</div></div>
+            <div class="pill">🚕 Taxi</div>
+            <div class="connected">Connected</div>
+            <p class="sub" style="color:rgba(255,255,255,.74);">You are speaking with<br>a volunteer</p>
+            <div class="avatar-wrap"><div class="wave">|||</div><div class="avatar">👩</div><div class="wave">|||</div></div>
+            <div class="caption">How can I help you today?<br>我今天能为您提供什么帮助？</div>
+            <div class="call-actions"><div class="circle-btn">🔊</div><div class="circle-btn">🎙️</div><div class="circle-btn end">☎</div></div>
+            <div class="action-labels"><span>Speaker</span><span>Mute</span><span>End Call</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen-card">
+        <div class="screen-title"><span class="step">6</span> 结束页</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="icons">●●● WiFi ▰</span></div>
+          <div class="content">
+            <h2 style="margin-top:38px;">Did we help you?</h2>
+            <p class="sub">Your feedback helps us<br>improve this service.</p>
+            <div class="feedback-btn"><div class="big">👍</div><div>Yes, thank you!</div><small>有帮助</small></div>
+            <div class="feedback-btn no"><div class="big">👎</div><div>No, not really</div><small>没帮助</small></div>
+            <div class="report"><span>🚩 Report an issue</span><span>›</span></div>
+            <div class="spacer"></div>
+            <p class="sub">Thank you for using our service!</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-title"><span class="dot" style="background:var(--success);box-shadow:0 0 0 6px rgba(22,163,74,.12);"></span>志愿者端流程</div>
+    <section class="flow">
+      <article>
+        <div class="screen-title"><span class="step">1</span> 待接单列表</div>
+        <div class="desktop">
+          <aside class="side">
+            <div class="online">● Online</div>
+            <div class="nav-item active">▣ Requests</div>
+            <div class="nav-item">◴ History</div>
+            <div class="nav-item">⚙ Settings</div>
+            <div class="spacer"></div>
+            <div class="nav-item">↪ Log out</div>
+          </aside>
+          <section class="main-list">
+            <h3>New Requests</h3>
+            <div class="ticket"><div class="emoji">🚕</div><div><strong>Taxi</strong><span>Need help with taxi or ride</span></div><time>10:21 AM</time><button class="btn small">ACCEPT</button></div>
+            <div class="ticket"><div class="emoji">🍔</div><div><strong>Food delivery</strong><span>Need help with ordering food</span></div><time>10:22 AM</time><button class="btn small">ACCEPT</button></div>
+            <div class="ticket"><div class="emoji">📍</div><div><strong>Directions</strong><span>Need help with maps or routes</span></div><time>10:23 AM</time><button class="btn small">ACCEPT</button></div>
+            <div class="ticket"><div class="emoji">💳</div><div><strong>Payment help</strong><span>Need help understanding payment</span></div><time>10:24 AM</time><button class="btn small">ACCEPT</button></div>
+            <div class="ticket"><div class="emoji">•••</div><div><strong>Other</strong><span>Other language assistance</span></div><time>10:25 AM</time><button class="btn small">ACCEPT</button></div>
+          </section>
+        </div>
+      </article>
+
+      <article>
+        <div class="screen-title"><span class="step">2</span> 志愿者会话页</div>
+        <div class="wide-call">
+          <div class="wide-top"><div class="back">‹</div><div class="pill">🚕 Taxi</div><div>00:05:24 🛡</div></div>
+          <div style="text-align:center;"><span class="pill" style="margin-top:0;">English ⇄ 中文</span></div>
+          <div class="avatar-wrap"><div class="wave">|||</div><div class="avatar green">👨</div><div class="wave">|||</div></div>
+          <div class="caption">I can’t find the taxi pickup point.<br>我找不到出租车上车点。</div>
+          <div class="call-actions"><div class="circle-btn">🔊</div><div class="circle-btn">🎙️</div><button class="btn danger" style="height:48px;border-radius:999px;">☎ End Call</button></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-title"><span class="dot" style="background:#7c3aed;box-shadow:0 0 0 6px rgba(124,58,237,.12);"></span>UI 规范</div>
+    <section class="spec-grid">
+      <div class="spec-card">
+        <h3>设计原则</h3>
+        <ul>
+          <li>不是社交产品，是场景限定的工具产品。</li>
+          <li>用户端所有关键操作必须大按钮、低认知负担。</li>
+          <li>会话页优先语音，不做聊天列表。</li>
+          <li>首页要有“某场所提供服务”的官方感。</li>
+          <li>风险提示必须在确认页和会话页持续出现。</li>
+        </ul>
+      </div>
+      <div class="spec-card">
+        <h3>颜色规范</h3>
+        <div class="colors">
+          <div class="color"><span class="swatch" style="background:#1769ff"></span><span>Primary / 主操作：#1769FF</span></div>
+          <div class="color"><span class="swatch" style="background:#16a34a"></span><span>Success / 在线与成功：#16A34A</span></div>
+          <div class="color"><span class="swatch" style="background:#f59e0b"></span><span>Warning / 风险提示：#F59E0B</span></div>
+          <div class="color"><span class="swatch" style="background:#ef4444"></span><span>Danger / 挂断与取消：#EF4444</span></div>
+          <div class="color"><span class="swatch" style="background:#f4f7fb"></span><span>Background / 背景：#F4F7FB</span></div>
+          <div class="color"><span class="swatch" style="background:#111827"></span><span>Text / 正文：#111827</span></div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <h3>字号规范</h3>
+        <div class="type-scale">
+          <div class="type-row"><strong>页面标题</strong><span>22–24px / 800</span></div>
+          <div class="type-row"><strong>模块标题</strong><span>16–18px / 700</span></div>
+          <div class="type-row"><strong>正文</strong><span>13–15px / 400</span></div>
+          <div class="type-row"><strong>辅助说明</strong><span>11–13px / 400</span></div>
+          <div class="type-row"><strong>按钮文字</strong><span>15–17px / 800</span></div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <h3>组件规范</h3>
+        <ul>
+          <li>主按钮高度：56–60px，圆角 16–18px。</li>
+          <li>问题卡片：2 列网格，圆角 14px，选中态蓝色描边。</li>
+          <li>手机容器：280 × 600，可按设计工具等比放大。</li>
+          <li>警示框：黄底 + 黄边，正文不超过 4 行。</li>
+          <li>挂断按钮必须使用红色，且视觉权重大于其他按钮。</li>
+        </ul>
+      </div>
+      <div class="spec-card">
+        <h3>文案规范</h3>
+        <ul>
+          <li>优先英文，辅以中文，便于国际场景。</li>
+          <li>Payment help 避免写成“代付/支付操作”。</li>
+          <li>安全提示固定：Do NOT share verification codes or make money transfers.</li>
+          <li>不要出现社交、好友、关注、私聊等文案。</li>
+        </ul>
+      </div>
+      <div class="spec-card">
+        <h3>1.0 不做</h3>
+        <ul>
+          <li>不做用户注册。</li>
+          <li>不做复杂志愿者资料系统。</li>
+          <li>不做聊天历史。</li>
+          <li>不做 AI 自动处理。</li>
+          <li>不存音视频，只记录会话 ID、时间、问题类型。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
